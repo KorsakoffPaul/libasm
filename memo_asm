@@ -1,0 +1,43 @@
+mov = copier valeur (mov rax, valeur/rdi)
+inc = incrementer
+
+loop = commencer boucle
+    cmp = comparer
+    je end = sortir de boucle
+    
+    code
+
+    jmp loop = recommencer
+
+jmp = goto
+je/jne = if (je jump si égal | jne jump si different)
+
+lea = load efetive adress
+rep = prefixe d'instruction, repete rcx fois l'instruction qui suis
+call function pour appeler une fonction
+
+leave = vider la stack
+
+---------------------REGISTRE-----------------------
+
+REGISTRE NON SAUVEGARDE
+
+rax = valeur de retour
+rdi; rsi = 1er et 2eme argument
+rdx = 3eme argument/tmp
+rcx = 4eme argument/usage special...
+r8 = 5eme arg
+r9 = 6eme arg
+r10 = ...
+r11 = ..
+
+REGISTRE SAUVEGARDE
+
+rbx
+rbp
+r12 -> 15
+
+----------------------fonctionnement---------------
+les registre sauvegarder le sont sur la stack (la memoire) et fonctionne comme le container
+-push pour sauvegarder registre
+-mov rbp, rsp pour mettre rbp égale a rsp
