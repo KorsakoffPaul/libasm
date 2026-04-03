@@ -10,13 +10,28 @@ loop = commencer boucle
     jmp loop = recommencer
 
 jmp = goto
-je/jne = if (je jump si égal | jne jump si different)
+je/jne = jump si ZF == 1, ou l'inverse
 
 lea = load efetive adress
-rep = prefixe d'instruction, repete rcx fois l'instruction qui suis
 call function pour appeler une fonction
-
 leave = vider la stack
+
+rep family:
+rep = prefixe d'instruction, repete rcx fois l'instruction qui suis
+utilisé avec movsb, stosb, lodsb, scasb
+
+repe/repz (repeat while equal) = répète rcx fois OU tant que ZF == 1(égale)
+utilisé avec cmps ou scas pour comparer(rsi, rdi) ou chercher(dans rdi)
+repne/repnz (repeat while NOT equal)
+identique a repe mais ZF == 0(different)
+
+---------------------RFLAGS----------------------
+
+CF = depassemet arithmetique
+ZF = 1 si résultat = 0, utilsé par je, jne, repe...
+SF = 1 si resultat négatif, utilisé par les opération signées (jl, jg...)
+OF = 1 si un calcule dépasse la capacité d'un entier signé
+...
 
 ---------------------REGISTRE-----------------------
 
@@ -41,3 +56,29 @@ r12 -> 15
 les registre sauvegarder le sont sur la stack (la memoire) et fonctionne comme le container
 -push pour sauvegarder registre
 -mov rbp, rsp pour mettre rbp égale a rsp
+
+-----------------check si sur 8byte, l'un est \0---------------
+en cour :(x - 0x0101010101010101) & ~x & 0x8080808080808080
+en asm étape par étape:
+
+mov rdx, rdi                ;on sauvegarde rdi(x)
+sub rdx, 0x0101010101010101 ;on fait -1 sur chaque byte
+not rdi, rdi                ;on inverse les bits de rdi(x)
+and rdi, rdx                ;bitwise AND pour check si rdx et rdi ont un byte ff(11111111)
+and rdi, 0x8080808080808080 ;AND pour ne garder que le bit fort (10000000)
+cmp rdi, 0                  ; ici si rdi != 0, un \0 se balade dans les 8 byte de x
+
+-----------------------syscall liste---------------------
+selon rax, un syscall sera effectué, il prendra les argument habituel
+
+0:  read
+1:  write
+2:  open
+3:  close
+39: getpid
+57: fork
+59: execve
+60: exit
+
+
+

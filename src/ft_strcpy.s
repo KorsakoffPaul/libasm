@@ -1,18 +1,17 @@
 section .text
+    extern ft_strlen
     global ft_strcpy
 
 ft_strcpy:
-    mov rax, rdi
+    mov rdx, rdi    ;stocking dest
+    mov rdi, rsi    ;change rdi for src-
+    call ft_strlen
+    mov rdi, rdx    ;change back rdi    
+    mov rcx, rax    ;stocking strlen ret value
+    inc rcx
+    mov rax, rdi    ;set rax at rdi (dest) start
 
-loop:
-    cmp byte [rsi], 0
-    je end 
-    mov dl, [rsi]
-    mov [rdi], dl
-    inc rsi
-    inc rdi
-    jmp loop
-end:
+    rep movsb       ;equal to [rdi] [rsi] rcx times, increasing adress if rdi and rsi
     ret
 
 
