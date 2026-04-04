@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <fcntl.h>
 #include <unistd.h>
 #include <string.h>
 
@@ -6,6 +7,7 @@ size_t ft_strlen(char *s);
 char *ft_strcpy(char *restrict dst, const char *restrict src);
 int ft_strcmp(char *s1, char *s2);
 size_t ft_write(int fd, const void *buff, size_t count);
+size_t ft_read(int fd, void *buff, size_t count);
 
 int main(int argc, char **argv)
 {
@@ -33,4 +35,15 @@ int main(int argc, char **argv)
     size_t libcWrite = write(1, "i am write\n", 12);
     printf("my write return :%ld\nlibc write return :%ld\n", myWrite, libcWrite);
 
+    printf("\n----------------------------\ntesting read\n\n");
+    char s1[1000];
+    char s2[1000];
+    int fd1 = open("memo_asm", 0, O_RDONLY);
+    int fd2 = open("memo_asm", 0, O_RDONLY);
+    size_t myRead = ft_read(fd1, s1, 1000);
+    size_t libcread = read(fd2,s2, 1000);
+    printf("ft_read :%s\n----------\nread :%s\n", s1, s2);
+    printf("my read return :%ld\nlibc read return :%ld\n", myRead, libcread);
+    close(fd1);
+    close(fd2);
 }

@@ -17,8 +17,8 @@ call function pour appeler une fonction
 leave = vider la stack
 
 rep family:
-rep = prefixe d'instruction, repete rcx fois l'instruction qui suis
-utilisé avec movsb, stosb, lodsb, scasb
+rep = prefixe d'instruction, repete rcx fois l'instruction qui suis,
+utilisé avec movsb, stosb, lodsb, scasb...
 
 repe/repz (repeat while equal) = répète rcx fois OU tant que ZF == 1(égale)
 utilisé avec cmps ou scas pour comparer(rsi, rdi) ou chercher(dans rdi)
