@@ -1,9 +1,15 @@
+extern ft_strlen
+
+global ft_strcmp
+
 section .text
-    extern ft_strlen
-    global ft_strcmp
 
 ft_strcmp:
 	xor rax, rax
+	test rdi, rdi	;and binaire, met a jour les rflags
+	jz nullString
+	test rsi, rsi
+	jz nullString
 
 loop:
 	mov r8b, [rdi]
@@ -24,6 +30,10 @@ dif:
 
 doubleEnd:
 	xor rax, rax
+	ret
+
+nullString:
+	mov rax, -1
 	ret
 
 section .note.GNU-stack noalloc noexec nowrite progbits

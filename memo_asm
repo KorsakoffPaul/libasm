@@ -2,12 +2,12 @@ mov = copier valeur (mov rax, valeur/rdi)
 inc = incrementer
 
 loop = commencer boucle
-    cmp = comparer
-    je end = sortir de boucle
-    
-    code
+	cmp = comparer
+	je end = sortir de boucle
+	
+	code
 
-    jmp loop = recommencer
+	jmp loop = recommencer
 
 jmp = goto
 je/jne = jump si ZF == 1, ou l'inverse
@@ -32,6 +32,13 @@ ZF = 1 si résultat = 0, utilsé par je, jne, repe...
 SF = 1 si resultat négatif, utilisé par les opération signées (jl, jg...)
 OF = 1 si un calcule dépasse la capacité d'un entier signé
 ...
+
+-----------------------comparaison---------------------------
+cmp reg1, reg2 soustrait les deux registre sansles modifier, et met a jour les RFLAGS2 on utilise ensuite la famille de je et jne
+>	:jg ou ja   (signed et unsigned)
+<	:jl ou jb
+>=	:jge ou jae
+<=	:jle ou jbe
 
 ---------------------REGISTRE-----------------------
 
@@ -79,6 +86,5 @@ selon rax, un syscall sera effectué, il prendra les argument habituel
 57: fork
 59: execve
 60: exit
-
 
 

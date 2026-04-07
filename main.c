@@ -8,6 +8,7 @@ char *ft_strcpy(char *restrict dst, const char *restrict src);
 int ft_strcmp(char *s1, char *s2);
 size_t ft_write(int fd, const void *buff, size_t count);
 size_t ft_read(int fd, void *buff, size_t count);
+char *ft_strdup(const char *s);
 
 int main(int argc, char **argv)
 {
@@ -36,14 +37,24 @@ int main(int argc, char **argv)
     printf("my write return :%ld\nlibc write return :%ld\n", myWrite, libcWrite);
 
     printf("\n----------------------------\ntesting read\n\n");
-    char s1[1000];
-    char s2[1000];
+    char s1[11];
+    char s2[11];
+    int redByte = 10;
     int fd1 = open("memo_asm", 0, O_RDONLY);
     int fd2 = open("memo_asm", 0, O_RDONLY);
-    size_t myRead = ft_read(fd1, s1, 1000);
-    size_t libcread = read(fd2,s2, 1000);
+    size_t myRead = ft_read(fd1, s1, redByte);
+    size_t libcread = read(fd2,s2, redByte);
+    s1[redByte] = 0;
+    s2[redByte] = 0;
     printf("ft_read :%s\n----------\nread :%s\n", s1, s2);
     printf("my read return :%ld\nlibc read return :%ld\n", myRead, libcread);
     close(fd1);
     close(fd2);
+
+    printf("\n----------------------------\ntesting strdup\n\n");
+    char testString[] = "i want to found an internship\n";
+    char *myStrdup = ft_strdup(testString);
+    char *libcStrdup = strdup(testString);
+    printf("my strdup return :\n%sand libc strdup return :\n%s", myStrdup, libcStrdup);
+
 }

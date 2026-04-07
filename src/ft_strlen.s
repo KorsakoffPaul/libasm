@@ -1,8 +1,11 @@
+global ft_strlen
+
 section .text
-    global ft_strlen
 
 ft_strlen:
     xor rax, rax
+    test rdi, rdi
+    jz end
 
 loop:
     cmp byte [rdi + rax], 0

@@ -1,7 +1,7 @@
 NAME = libasm.a
 SRC_PATH = src
 OBJ_PATH = obj
-SRC_FILES = ft_strlen.s ft_strcpy.s ft_strcmp.s ft_write.s ft_read.s
+SRC_FILES = ft_strlen.s ft_strcpy.s ft_strcmp.s ft_write.s ft_read.s ft_strdup.s
 TEST_FILE = main.c
 
 NASM = nasm
